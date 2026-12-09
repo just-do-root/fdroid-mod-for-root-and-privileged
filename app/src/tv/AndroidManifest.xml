@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Overlay for the Android TV build (build type "tv"). Merged on top of src/main. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <application>
+        <!-- TVs are always landscape. The LEANBACK_LAUNCHER entry and the banner are in src/main. -->
+        <activity
+            android:name=".MainActivity"
+            android:screenOrientation="sensorLandscape"
+            tools:node="merge" />
+    </application>
+
+</manifest>
