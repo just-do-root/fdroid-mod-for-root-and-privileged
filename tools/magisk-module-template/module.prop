@@ -1,0 +1,6 @@
+id=fdroid-privileged-extension-own
+name=F-Droid Privileged Extension (own build)
+version=v0.2.14-own
+versionCode=2140
+author=self-built
+description=Silent installs for F-Droid via the Privileged Extension (priv-app). Trusts F-Droid builds signed with your own key.

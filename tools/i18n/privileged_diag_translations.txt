@@ -1,0 +1,126 @@
+=== en
+Privileged Extension is installed, but has no system rights. It must be a system app (priv-app) with its permission file, e.g. via the Magisk module. Using the standard installer.
+Privileged Extension does not accept this app: its package name or signing certificate is not trusted. Use the extension built together with this app. Using the standard installer.
+Privileged Extension is disabled. Enable it in the Android app settings. Using the standard installer.
+Could not connect to the Privileged Extension. Reboot and check the diagnostics. Using the standard installer.
+Privileged Extension diagnostics
+Shows why the extension works or doesn't
+=== de
+Die Privileged Extension ist installiert, hat aber keine Systemrechte. Sie muss eine Systemapp (priv-app) mit ihrer Rechte-Datei sein, z. B. über das Magisk-Modul. Der Standard-Installer wird verwendet.
+Die Privileged Extension akzeptiert diese App nicht: Paketname oder Signatur werden nicht als vertrauenswürdig eingestuft. Nutze die zusammen mit dieser App gebaute Extension. Der Standard-Installer wird verwendet.
+Die Privileged Extension ist deaktiviert. Aktiviere sie in den Android-App-Einstellungen. Der Standard-Installer wird verwendet.
+Keine Verbindung zur Privileged Extension. Starte das Gerät neu und prüfe die Diagnose. Der Standard-Installer wird verwendet.
+Privileged-Extension-Diagnose
+Zeigt, warum die Extension funktioniert oder nicht
+=== ru
+Privileged Extension установлено, но не имеет системных прав. Оно должно быть системным приложением (priv-app) с файлом разрешений, например через модуль Magisk. Используется стандартный установщик.
+Privileged Extension не принимает это приложение: имя пакета или сертификат подписи не считаются доверенными. Используйте расширение, собранное вместе с этим приложением. Используется стандартный установщик.
+Privileged Extension отключено. Включите его в настройках приложений Android. Используется стандартный установщик.
+Не удалось подключиться к Privileged Extension. Перезагрузите устройство и проверьте диагностику. Используется стандартный установщик.
+Диагностика Privileged Extension
+Показывает, почему расширение работает или не работает
+=== fr
+La Privileged Extension est installée, mais n'a pas de droits système. Elle doit être une application système (priv-app) avec son fichier d'autorisations, p. ex. via le module Magisk. Utilisation de l'installateur standard.
+La Privileged Extension n'accepte pas cette application : son nom de paquet ou son certificat de signature n'est pas approuvé. Utilisez l'extension compilée avec cette application. Utilisation de l'installateur standard.
+La Privileged Extension est désactivée. Activez-la dans les paramètres des applications Android. Utilisation de l'installateur standard.
+Impossible de se connecter à la Privileged Extension. Redémarrez l'appareil et consultez le diagnostic. Utilisation de l'installateur standard.
+Diagnostic de la Privileged Extension
+Indique pourquoi l'extension fonctionne ou non
+=== es
+Privileged Extension está instalada, pero no tiene derechos de sistema. Debe ser una aplicación del sistema (priv-app) con su archivo de permisos, p. ej. mediante el módulo de Magisk. Se usa el instalador estándar.
+Privileged Extension no acepta esta aplicación: su nombre de paquete o certificado de firma no es de confianza. Usa la extensión compilada junto con esta aplicación. Se usa el instalador estándar.
+Privileged Extension está desactivada. Actívala en los ajustes de aplicaciones de Android. Se usa el instalador estándar.
+No se pudo conectar con Privileged Extension. Reinicia el dispositivo y revisa el diagnóstico. Se usa el instalador estándar.
+Diagnóstico de Privileged Extension
+Muestra por qué la extensión funciona o no
+=== it
+Privileged Extension è installata, ma non ha privilegi di sistema. Deve essere un'app di sistema (priv-app) con il suo file dei permessi, ad es. tramite il modulo Magisk. Viene usato l'installer standard.
+Privileged Extension non accetta questa app: il nome del pacchetto o il certificato di firma non è considerato attendibile. Usa l'estensione compilata insieme a questa app. Viene usato l'installer standard.
+Privileged Extension è disattivata. Attivala nelle impostazioni delle app di Android. Viene usato l'installer standard.
+Impossibile connettersi a Privileged Extension. Riavvia il dispositivo e controlla la diagnostica. Viene usato l'installer standard.
+Diagnostica di Privileged Extension
+Mostra perché l'estensione funziona o no
+=== pt-BR
+A Privileged Extension está instalada, mas não tem privilégios de sistema. Ela precisa ser um app do sistema (priv-app) com seu arquivo de permissões, por exemplo pelo módulo do Magisk. Usando o instalador padrão.
+A Privileged Extension não aceita este app: o nome do pacote ou o certificado de assinatura não é confiável. Use a extensão compilada junto com este app. Usando o instalador padrão.
+A Privileged Extension está desativada. Ative-a nas configurações de apps do Android. Usando o instalador padrão.
+Não foi possível conectar à Privileged Extension. Reinicie o dispositivo e confira o diagnóstico. Usando o instalador padrão.
+Diagnóstico da Privileged Extension
+Mostra por que a extensão funciona ou não
+=== pt-PT
+A Privileged Extension está instalada, mas não tem privilégios de sistema. Tem de ser uma aplicação de sistema (priv-app) com o seu ficheiro de permissões, por exemplo através do módulo Magisk. A usar o instalador padrão.
+A Privileged Extension não aceita esta aplicação: o nome do pacote ou o certificado de assinatura não é de confiança. Use a extensão compilada em conjunto com esta aplicação. A usar o instalador padrão.
+A Privileged Extension está desativada. Ative-a nas definições de aplicações do Android. A usar o instalador padrão.
+Não foi possível ligar à Privileged Extension. Reinicie o dispositivo e consulte o diagnóstico. A usar o instalador padrão.
+Diagnóstico da Privileged Extension
+Mostra porque é que a extensão funciona ou não
+=== pl
+Privileged Extension jest zainstalowane, ale nie ma uprawnień systemowych. Musi być aplikacją systemową (priv-app) z plikiem uprawnień, np. przez moduł Magisk. Używany jest instalator standardowy.
+Privileged Extension nie akceptuje tej aplikacji: nazwa pakietu lub certyfikat podpisu nie jest zaufany. Użyj rozszerzenia zbudowanego razem z tą aplikacją. Używany jest instalator standardowy.
+Privileged Extension jest wyłączone. Włącz je w ustawieniach aplikacji Androida. Używany jest instalator standardowy.
+Nie udało się połączyć z Privileged Extension. Uruchom urządzenie ponownie i sprawdź diagnostykę. Używany jest instalator standardowy.
+Diagnostyka Privileged Extension
+Pokazuje, dlaczego rozszerzenie działa lub nie
+=== nl
+Privileged Extension is geïnstalleerd, maar heeft geen systeemrechten. Het moet een systeemapp (priv-app) zijn met zijn rechtenbestand, bijvoorbeeld via de Magisk-module. Het standaard installatieprogramma wordt gebruikt.
+Privileged Extension accepteert deze app niet: de pakketnaam of het handtekeningcertificaat wordt niet vertrouwd. Gebruik de extensie die samen met deze app is gebouwd. Het standaard installatieprogramma wordt gebruikt.
+Privileged Extension is uitgeschakeld. Schakel het in via de Android-app-instellingen. Het standaard installatieprogramma wordt gebruikt.
+Kan geen verbinding maken met Privileged Extension. Start het apparaat opnieuw op en bekijk de diagnose. Het standaard installatieprogramma wordt gebruikt.
+Diagnose van Privileged Extension
+Laat zien waarom de extensie werkt of niet
+=== uk
+Privileged Extension встановлено, але воно не має системних прав. Воно має бути системним застосунком (priv-app) з файлом дозволів, наприклад через модуль Magisk. Використовується стандартний інсталятор.
+Privileged Extension не приймає цей застосунок: назва пакета або сертифікат підпису не є довіреними. Використайте розширення, зібране разом із цим застосунком. Використовується стандартний інсталятор.
+Privileged Extension вимкнено. Увімкніть його в налаштуваннях застосунків Android. Використовується стандартний інсталятор.
+Не вдалося підключитися до Privileged Extension. Перезавантажте пристрій і перевірте діагностику. Використовується стандартний інсталятор.
+Діагностика Privileged Extension
+Показує, чому розширення працює або не працює
+=== tr
+Privileged Extension yüklü ancak sistem yetkileri yok. İzin dosyasıyla birlikte bir sistem uygulaması (priv-app) olmalı, örneğin Magisk modülüyle. Standart yükleyici kullanılıyor.
+Privileged Extension bu uygulamayı kabul etmiyor: paket adı veya imza sertifikası güvenilir değil. Bu uygulamayla birlikte derlenen uzantıyı kullanın. Standart yükleyici kullanılıyor.
+Privileged Extension devre dışı. Android uygulama ayarlarından etkinleştirin. Standart yükleyici kullanılıyor.
+Privileged Extension'a bağlanılamadı. Cihazı yeniden başlatın ve tanılamayı kontrol edin. Standart yükleyici kullanılıyor.
+Privileged Extension tanılaması
+Uzantının neden çalıştığını veya çalışmadığını gösterir
+=== ja
+Privileged Extension はインストールされていますが、システム権限がありません。権限ファイルを持つシステムアプリ（priv-app）である必要があります（例: Magisk モジュール）。標準インストーラーを使用します。
+Privileged Extension はこのアプリを受け付けません。パッケージ名または署名証明書が信頼されていません。このアプリと一緒にビルドした拡張機能を使用してください。標準インストーラーを使用します。
+Privileged Extension は無効になっています。Android のアプリ設定で有効にしてください。標準インストーラーを使用します。
+Privileged Extension に接続できませんでした。端末を再起動して診断を確認してください。標準インストーラーを使用します。
+Privileged Extension の診断
+拡張機能が動作する、または動作しない理由を表示します
+=== ko
+Privileged Extension이 설치되어 있지만 시스템 권한이 없습니다. 권한 파일이 있는 시스템 앱(priv-app)이어야 합니다(예: Magisk 모듈). 기본 설치 프로그램을 사용합니다.
+Privileged Extension이 이 앱을 허용하지 않습니다. 패키지 이름 또는 서명 인증서를 신뢰하지 않습니다. 이 앱과 함께 빌드한 확장 프로그램을 사용하세요. 기본 설치 프로그램을 사용합니다.
+Privileged Extension이 비활성화되어 있습니다. Android 앱 설정에서 활성화하세요. 기본 설치 프로그램을 사용합니다.
+Privileged Extension에 연결할 수 없습니다. 기기를 다시 시작하고 진단을 확인하세요. 기본 설치 프로그램을 사용합니다.
+Privileged Extension 진단
+확장 프로그램이 작동하거나 작동하지 않는 이유를 보여줍니다
+=== zh-CN
+已安装 Privileged Extension，但它没有系统权限。它必须是带权限文件的系统应用（priv-app），例如通过 Magisk 模块。正在使用标准安装程序。
+Privileged Extension 不接受此应用：其包名或签名证书不受信任。请使用与此应用一起构建的扩展。正在使用标准安装程序。
+Privileged Extension 已被停用。请在 Android 应用设置中启用。正在使用标准安装程序。
+无法连接到 Privileged Extension。请重启设备并查看诊断。正在使用标准安装程序。
+Privileged Extension 诊断
+显示扩展可以或无法工作的原因
+=== zh-TW
+已安裝 Privileged Extension，但它沒有系統權限。它必須是帶有權限檔案的系統應用程式（priv-app），例如透過 Magisk 模組。正在使用標準安裝程式。
+Privileged Extension 不接受此應用程式：其套件名稱或簽章憑證不受信任。請使用與此應用程式一起建置的擴充功能。正在使用標準安裝程式。
+Privileged Extension 已停用。請在 Android 應用程式設定中啟用。正在使用標準安裝程式。
+無法連線到 Privileged Extension。請重新啟動裝置並查看診斷。正在使用標準安裝程式。
+Privileged Extension 診斷
+顯示擴充功能可以或無法運作的原因
+=== ar
+Privileged Extension مثبتة، لكن ليس لديها صلاحيات النظام. يجب أن تكون تطبيق نظام (priv-app) مع ملف الأذونات الخاص بها، مثلًا عبر وحدة Magisk. يتم استخدام أداة التثبيت القياسية.
+Privileged Extension لا تقبل هذا التطبيق: اسم الحزمة أو شهادة التوقيع غير موثوقة. استخدم الامتداد المبني مع هذا التطبيق. يتم استخدام أداة التثبيت القياسية.
+Privileged Extension معطّلة. فعّلها من إعدادات تطبيقات أندرويد. يتم استخدام أداة التثبيت القياسية.
+تعذّر الاتصال بـ Privileged Extension. أعد تشغيل الجهاز وتحقق من التشخيص. يتم استخدام أداة التثبيت القياسية.
+تشخيص Privileged Extension
+يعرض سبب عمل الامتداد أو عدم عمله
+=== cs
+Privileged Extension je nainstalováno, ale nemá systémová oprávnění. Musí být systémová aplikace (priv-app) se souborem oprávnění, např. přes modul Magisk. Používá se standardní instalátor.
+Privileged Extension tuto aplikaci nepřijímá: název balíčku nebo podpisový certifikát není důvěryhodný. Použijte rozšíření sestavené spolu s touto aplikací. Používá se standardní instalátor.
+Privileged Extension je vypnuto. Zapněte ho v nastavení aplikací Androidu. Používá se standardní instalátor.
+Nepodařilo se připojit k Privileged Extension. Restartujte zařízení a zkontrolujte diagnostiku. Používá se standardní instalátor.
+Diagnostika Privileged Extension
+Ukáže, proč rozšíření funguje nebo ne
