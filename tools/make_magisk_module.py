@@ -5,6 +5,7 @@ Usage: python tools/make_magisk_module.py [path-to-extension.apk] [output.zip]
 Defaults: privileged-extension/build/outputs/apk/release/privileged-extension-release.apk
           -> fdroid-privileged-extension-own.zip
 """
+import hashlib
 import os
 import sys
 import zipfile
@@ -20,17 +21,23 @@ if not os.path.isfile(apk):
     sys.exit("APK not found: %s\nBuild it first: gradlew :privileged-extension:assembleRelease" % apk)
 
 apk_in_module = "system/priv-app/F-DroidPrivilegedExtension/F-DroidPrivilegedExtension.apk"
+xml = "system/etc/permissions/privapp-permissions-org.fdroid.fdroid.privileged.xml"
+# Never ship local activation markers, logs or obsolete boot hooks.
+installer = "META-INF/com/google/android/"
+entries = (installer + "update-binary", installer + "updater-script", "module.prop",
+           "post-mount.sh", "mount-lib.sh", xml)
+hashes = []
 with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
-    for folder, _, files in os.walk(template):
-        for name in files:
-            full = os.path.join(folder, name)
-            arc = os.path.relpath(full, template).replace(os.sep, "/")
-            info = zipfile.ZipInfo(arc)
-            info.external_attr = 0o755 << 16 if name == "update-binary" else 0o644 << 16
-            with open(full, "rb") as f:
-                z.writestr(info, f.read(), zipfile.ZIP_DEFLATED)
-    info = zipfile.ZipInfo(apk_in_module)
-    info.external_attr = 0o644 << 16
-    with open(apk, "rb") as f:
-        z.writestr(info, f.read(), zipfile.ZIP_DEFLATED)
+    for arc in (*entries, apk_in_module):
+        binary = arc == apk_in_module
+        with open(apk if binary else os.path.join(template, arc), "rb") as f:
+            data = f.read()
+        if not binary:
+            data = data.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+        if arc in (xml, apk_in_module):
+            hashes.append(f"{hashlib.sha256(data).hexdigest()}  {arc}\n")
+        info = zipfile.ZipInfo(arc)
+        info.external_attr = (0o755 if arc in (installer + "update-binary", "post-mount.sh") else 0o644) << 16
+        z.writestr(info, data, zipfile.ZIP_DEFLATED)
+    z.writestr("payload.sha256", "".join(hashes))
 print("Created", out)

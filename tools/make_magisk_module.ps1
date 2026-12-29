@@ -31,8 +31,15 @@ $Out = [IO.Path]::GetFullPath($Out)
 if (Test-Path -LiteralPath $Out) { Remove-Item -LiteralPath $Out -Force }
 
 $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+$xml = 'system/etc/permissions/privapp-permissions-org.fdroid.fdroid.privileged.xml'
+$hashes = New-Object System.Text.StringBuilder
+$sha = [Security.Cryptography.SHA256]::Create()
 
 function Add-Entry($zip, [string]$name, [byte[]]$bytes, [bool]$executable) {
+    if ($name -eq $xml -or $name -eq $apkInModule) {
+        $digest = [BitConverter]::ToString($sha.ComputeHash($bytes)).Replace('-', '').ToLowerInvariant()
+        [void]$hashes.Append("$digest  $name`n")
+    }
     $entry = $zip.CreateEntry($name, [IO.Compression.CompressionLevel]::Optimal)
     try {
         # Unix-Rechte im ZIP (0755 bzw. 0644 als normale Datei)
@@ -47,15 +54,19 @@ function Add-Entry($zip, [string]$name, [byte[]]$bytes, [bool]$executable) {
 
 $zip = [IO.Compression.ZipFile]::Open($Out, [IO.Compression.ZipArchiveMode]::Create)
 try {
-    $templateRoot = (Resolve-Path -LiteralPath $template).Path.TrimEnd('\', '/')
-    Get-ChildItem -LiteralPath $templateRoot -Recurse -File | Sort-Object FullName | ForEach-Object {
-        $relative = $_.FullName.Substring($templateRoot.Length).TrimStart('\', '/') -replace '\\', '/'
-        # alle Dateien der Vorlage sind Text: Zeilenenden auf LF zwingen (Git unter Windows macht oft CRLF)
-        $text = [IO.File]::ReadAllText($_.FullName) -replace "`r`n", "`n" -replace "`r", "`n"
-        Add-Entry $zip $relative ($utf8NoBom.GetBytes($text)) ($relative -like '*update-binary')
+    # Keine lokalen Aktivierungsdateien, Logs oder veralteten Startskripte einpacken.
+    $installer = 'META-INF/com/google/android'
+    $entries = @("$installer/update-binary", "$installer/updater-script", 'module.prop',
+                 'post-mount.sh', 'mount-lib.sh', $xml)
+    foreach ($relative in $entries) {
+        $text = [IO.File]::ReadAllText((Join-Path $template $relative)) -replace "`r`n", "`n" -replace "`r", "`n"
+        $executable = ($relative -like '*update-binary') -or ($relative -eq 'post-mount.sh')
+        Add-Entry $zip $relative ($utf8NoBom.GetBytes($text)) $executable
     }
     Add-Entry $zip $apkInModule ([IO.File]::ReadAllBytes($Apk)) $false
+    Add-Entry $zip 'payload.sha256' ($utf8NoBom.GetBytes($hashes.ToString())) $false
 } finally {
+    $sha.Dispose()
     $zip.Dispose()
 }
 

@@ -64,6 +64,33 @@ Whitelist) als Modul `privileged-extension` im Projekt. Beim Bauen liest sie dei
    gebaute, signierte F-Droid-APK installieren.
 4. F-Droid → Einstellungen → **Installationsmethode** → "F-Droid Privileged Extension" oder "Root".
 
+### KernelSU-Next ohne Metamodul (experimentell)
+
+Nur für KernelSU-Next ohne automatische Mounts. Magisk braucht diese Schritte nicht.
+Getestet mit KernelSU-Next 3.4.2 und Android 16 auf einem OnePlus 9 Pro. Der Hook-Modus bleibt
+unverändert. Ein Fehler beim Einbinden der Systemdateien kann den Start verhindern. Vorher prüfen,
+wie sich das Modul im KernelSU-Sicherheitsmodus oder über die Recovery deaktivieren lässt.
+Für APK und Berechtigungsdatei stehen zusammen maximal 4 MiB im RAM bereit. Passen die Dateien
+nicht hinein, bricht der Versuch vor dem Einbinden ab. Details stehen in `mount.log`.
+
+1. Das ZIP in KernelSU-Next installieren und neu starten. Ohne `mode` bleibt der manuelle Mount aus.
+   Alte Testmodule nicht aktivieren. Für jeden Schritt als root in den Modulordner wechseln:
+   `cd /data/adb/modules/fdroid-privileged-extension-own`. Vor dem ersten Test prüfen, dass dort
+   `post-mount.sh` und `mount-lib.sh` vorhanden sind, aber kein `post-fs-data.sh`.
+2. `echo permissions > mode` ausführen und neu starten. `pm get-privapp-permissions org.fdroid.fdroid.privileged`
+   muss `android.permission.INSTALL_PACKAGES` und `android.permission.DELETE_PACKAGES` enthalten.
+   Andernfalls abbrechen und `mount.log` prüfen. Die APK ist in diesem Schritt noch nicht eingebunden.
+3. Erst nach erfolgreicher Prüfung `echo full > mode` ausführen und neu starten.
+   `pm path org.fdroid.fdroid.privileged` muss `/system/priv-app/F-DroidPrivilegedExtension/` enthalten.
+   In F-Droid die Privileged Extension auswählen und die Diagnose ausführen.
+4. Beide Tests gelten jeweils für **einen** Start. Erst wenn die Diagnose erfolgreich ist, mit
+   `echo persistent > mode` den Mount für weitere Starts einschalten. Zum Abschalten `mode` entfernen
+   oder das Modul deaktivieren und neu starten. Nach einem Modulupdate die Tests wiederholen.
+
+**Rettung:** Nach einem fehlgeschlagenen einmaligen Test erneut starten. Bei dauerhaftem Modus
+im Sicherheitsmodus das Modul deaktivieren oder in der Recovery mit zugänglichem `/data`
+`touch /data/adb/modules/fdroid-privileged-extension-own/disable` ausführen und neu starten.
+
 ## Fehlersuche
 
 - *"Privileged Extension ist nicht installiert"*: Modul nicht aktiv oder kein Neustart.
